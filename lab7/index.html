@@ -3,80 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота №7 – Сторінка новин</title>
+  <title>Лабораторна робота №7 (варіант 15) – Новини університету</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header id="events_container">
-    <div class="logo">lpnu.ua</div>
-    <nav>
-      <ul>
-        <li><a href="#">Головна</a></li>
-        <li><a href="#">Новини</a></li>
-        <li><a href="#">Події</a></li>
-        <li><a href="#">Контакти</a></li>
+  <header id="featured_container">
+    <a href="https://lpnu.ua/" class="logo">lpnu.ua</a>
+    <nav aria-label="Головна навігація">
+      <ul class="nav-list">
+        <li><a href="#">Політехніка</a></li>
+        <li><a href="#">Інститути</a></li>
+        <li><a href="#">Освіта</a></li>
+        <li><a href="#">Наука</a></li>
+        <li><a href="#">Вступнику</a></li>
       </ul>
     </nav>
+    <p class="featured-text">Новини університету – актуальні події Львівської політехніки</p>
   </header>
 
   <main>
     <div class="main-container">
       <h2 class="section-title">Новини університету</h2>
+
       <div class="news-grid">
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>25 лют 2026, 09:05</time>
-            <h3 class="news-title">Студентка ІМФН Софія Гладун про участь у зимовій школі ICMU Constructive Approximation and Its Applications</h3>
+            <time datetime="2026-12-08T17:01">8 груд. 2026, 17:01</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/urochyste-vidznachennia-stypendiativ-lvivskoi-politekhniky-2026-za-prohramamy-ta-fundatorskymy">Урочисте відзначення стипендіатів Львівської політехніки 2026 за програмами та фундаторськими ініціативами</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>24 лют 2026, 17:10</time>
-            <h3 class="news-title">Лекція-презентація «Життя і проекти архітектора Олександра Вартовесевича в світлі нових досліджень»</h3>
+            <time datetime="2026-12-08T16:25">8 груд. 2026, 16:25</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/naukovtsi-ikni-braly-uchast-u-prohrami-innovatsiinyi-universytet-i-liderstvo-u-varshavi">Науковці ІКНІ брали участь у програмі «Інноваційний університет і лідерство» у Варшаві</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>24 лют 2026, 14:58</time>
-            <h3 class="news-title">У Львівській політехніці – фотовиставка «Андрій Парубій веде нас в бій!»</h3>
+            <time datetime="2026-12-08T15:25">8 груд. 2026, 15:25</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/vid-naukovoi-idei-do-vlasnoho-proiektu-molodizhnyi-butkemp-stem4star-u-lvovi">Від наукової ідеї до власного проєкту: молодіжний буткемп STEM4STAR у Львові</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>24 лют 2026, 11:36</time>
-            <h3 class="news-title">Центр гуманітарної допомоги Львівської політехніки передав автомобіль для потреб Збройних Сил України</h3>
+            <time datetime="2026-12-08T14:08">8 груд. 2026, 14:08</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/siaiuche-misto-ostapa-pavlovskoho-lisohorskoho-u-muzei-istorii-lvivskoi-politekhniky">«Сяюче місто» Остапа Павловського-Лісогорського — у Музеї історії Львівської політехніки</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>24 лют 2026, 09:05</time>
-            <h3 class="news-title">Науковці НДЛ-26 Львівської політехніки створюють матеріали майбутнього для доріг України</h3>
+            <time datetime="2026-12-08T12:21">8 груд. 2026, 12:21</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/yak-student-lvivskoi-politekhniky-arsenii-bereziuk-stav-chempionom-svitu-z-shotokan-karate-do">Як студент Львівської політехніки Арсеній Березюк став чемпіоном світу з шотокан карате-до</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>23 лют 2026, 17:07</time>
-            <h3 class="news-title">Затверджено календарний план II туру олімпіади для школярів «Майбутнє з Політехнікою»</h3>
+            <time datetime="2026-12-08T11:46">8 груд. 2026, 11:46</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/student-marketoloh-lvivskoi-politekhniky-stvoryv-prystrii-zi-shtuchnym-intelektom-dlia">Студент-маркетолог Львівської політехніки створив пристрій зі штучним інтелектом для незрячих людей</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>23 лют 2026, 15:12</time>
-            <h3 class="news-title">В Університеті відбулася міжнародна конференція TCSET-2026 з радіоелектроніки, телекомунікацій та комп’ютерної інженерії</h3>
+            <time datetime="2026-12-08T11:16">8 груд. 2026, 11:16</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/studentky-kafedry-pmv-peremozhnytsi-konkursu-naukovykh-dopovidei-u-mezhakh-vi-mizhnarodnykh">Студентки кафедри ПМВ — переможниці Конкурсу наукових доповідей у межах VI Міжнародних читань імені Богдана Гаврилишина</a></h3>
           </div>
         </article>
+
         <article class="news-card">
-          <div class="news-image"></div>
+          <div class="news-image" role="img" aria-label="Зображення до новини"></div>
           <div class="news-body">
-            <time>23 лют 2026, 12:12</time>
-            <h3 class="news-title">Людина з фотокамерою: відбувся вечір пам’яті фотомитця, викладача Політехніки Ярослава Данила</h3>
+            <time datetime="2026-12-08T10:08">8 груд. 2026, 10:08</time>
+            <h3 class="news-title"><a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-zapalyly-rizdvianu-ialynku">У Львівській політехніці запалили різдвяну ялинку</a></h3>
           </div>
         </article>
       </div>

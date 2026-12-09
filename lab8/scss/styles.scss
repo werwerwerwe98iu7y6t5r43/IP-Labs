@@ -1,22 +1,30 @@
 @use "sass:map";
 
-// Лабораторна робота №8: SCSS – адаптивні стилі
+// Лабораторна робота №8, варіант 15: SCSS
+// Візуальна тема: темна, з помаранчевим акцентом і серифним заголовком
 
-// ---------- Змінні ----------
-$primary-color:   #3498db;
-$secondary-color: #2ecc71;
-$text-color:      #2c3e50;
-$muted-color:     #7f8c8d;
-$bg-color:        #f5f6f8;
-$card-color:      #ffffff;
+// ---------- Змінні: кольори ----------
+$bg-color:         #111725;
+$surface-color:    #1b2435;
+$header-color:     #0c111c;
+$accent-color:     #ff7a59;
+$accent-hover:     #ff9a7d;
+$accent-alt:       #7c5cff;
+$text-color:       #e8edf5;
+$muted-color:      #98a4b8;
+$border-color:     rgba(255, 255, 255, 0.08);
 
-$font-size-base:  16px;
-$font-size-small: 13px;
-$font-size-title: 22px;
-$font-family:     Arial, Helvetica, sans-serif;
+// ---------- Змінні: типографіка ----------
+$font-sans:        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-serif:       Georgia, "Times New Roman", serif;
+$font-size-base:   16px;
+$font-size-small:  13px;
+$font-size-title:  26px;
 
-$border-radius: 6px;
-$gap:           16px;
+// ---------- Змінні: розміри ----------
+$radius:           14px;
+$gap:              20px;
+$card-image-h:     170px;
 
 // ---------- Брейкпоінти (карта) ----------
 $breakpoints: (
@@ -25,7 +33,7 @@ $breakpoints: (
   desktop: 1024px
 );
 
-// ---------- Міксин для медіа-запитів ----------
+// ---------- Міксин медіа-запитів ----------
 @mixin respond-to($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
     @media (min-width: map.get($breakpoints, $breakpoint)) {
@@ -37,73 +45,99 @@ $breakpoints: (
 // ---------- Базові стилі ----------
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  font-family: $font-family;
+  font-family: $font-sans;
   background: $bg-color;
   color: $text-color;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
 }
 
 // ---------- Header (Flexbox) ----------
-#events_container {
+#featured_container {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  padding: 12px 20px;
-  background: $primary-color;
-  color: #fff;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 16px 20px;
+  background: $header-color;
+  border-bottom: 3px solid $accent-color;
 
   @include respond-to(tablet) {
-    padding: 12px 24px;
+    padding: 16px 32px;
   }
 
   .logo {
+    font-family: $font-serif;
     font-size: $font-size-title;
     font-weight: bold;
+    letter-spacing: 1px;
+    color: $accent-color;
+    text-decoration: none;
   }
 
-  nav {
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
 
     a {
-      color: #fff;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: $surface-color;
+      color: $text-color;
+      font-size: 14px;
       text-decoration: none;
-      transition: color 0.3s ease;
+      transition: background-color 0.3s ease, color 0.3s ease;
 
-      &:hover {
-        color: #ffd166;
+      &:hover,
+      &:focus-visible {
+        background: $accent-color;
+        color: $header-color;
       }
     }
   }
+
+  .featured-text {
+    flex-basis: 100%;
+    font-family: $font-serif;
+    font-style: italic;
+    font-size: 15px;
+    color: $muted-color;
+    border-top: 1px solid $border-color;
+    padding-top: 10px;
+  }
 }
 
-// ---------- Main + новини (Grid Layout) ----------
+// ---------- Main + grid новин ----------
 .main-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 32px 16px;
 
   .section-title {
-    text-align: center;
-    text-decoration: underline;
-    margin-bottom: 24px;
+    font-family: $font-serif;
+    text-align: left;
+    font-size: 30px;
+    margin-bottom: 26px;
+    padding-left: 14px;
+    border-left: 5px solid $accent-color;
   }
 }
 
 .news-grid {
   display: grid;
-  grid-template-columns: 1fr;          // mobile: 1 колонка
+  grid-template-columns: 1fr;            // mobile: 1 колонка
   gap: $gap;
 
   @include respond-to(tablet) {
@@ -118,16 +152,17 @@ body {
 .news-card {
   display: flex;
   flex-direction: column;
-  background: $card-color;
-  border-radius: $border-radius;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background: $surface-color;
+  border: 1px solid $border-color;
+  border-radius: $radius;
   overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: fadeIn 0.5s ease both;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  animation: slideIn 0.6s ease both;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-6px);
+    border-color: $accent-color;
+    box-shadow: 0 12px 28px rgba(255, 122, 89, 0.18);
   }
 
   // Поступова поява карток
@@ -138,27 +173,50 @@ body {
   }
 
   .news-image {
-    height: 150px;
-    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    height: $card-image-h;
+    background: linear-gradient(135deg, $accent-color, $accent-alt);
+  }
+
+  &:nth-child(even) .news-image {
+    background: linear-gradient(160deg, $accent-alt, #2c3b66);
   }
 
   .news-body {
-    padding: 12px;
+    padding: 16px;
 
     time {
+      display: inline-block;
       font-size: $font-size-small;
-      color: $muted-color;
+      color: $accent-color;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
   }
 
   .news-title {
-    margin: 6px 0 0;
-    font-size: $font-size-base;
+    margin-top: 8px;
+    font-family: $font-serif;
+    font-size: 17px;
     line-height: 1.4;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        color: $accent-hover;
+      }
+    }
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card {
+    animation: none;
+    transition: none;
+  }
 }
