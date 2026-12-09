@@ -1,0 +1,164 @@
+@use "sass:map";
+
+// Лабораторна робота №8: SCSS – адаптивні стилі
+
+// ---------- Змінні ----------
+$primary-color:   #3498db;
+$secondary-color: #2ecc71;
+$text-color:      #2c3e50;
+$muted-color:     #7f8c8d;
+$bg-color:        #f5f6f8;
+$card-color:      #ffffff;
+
+$font-size-base:  16px;
+$font-size-small: 13px;
+$font-size-title: 22px;
+$font-family:     Arial, Helvetica, sans-serif;
+
+$border-radius: 6px;
+$gap:           16px;
+
+// ---------- Брейкпоінти (карта) ----------
+$breakpoints: (
+  mobile:  576px,
+  tablet:  768px,
+  desktop: 1024px
+);
+
+// ---------- Міксин для медіа-запитів ----------
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// ---------- Базові стилі ----------
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  background: $bg-color;
+  color: $text-color;
+}
+
+// ---------- Header (Flexbox) ----------
+#events_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+  background: $primary-color;
+  color: #fff;
+
+  @include respond-to(tablet) {
+    padding: 12px 24px;
+  }
+
+  .logo {
+    font-size: $font-size-title;
+    font-weight: bold;
+  }
+
+  nav {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #ffd166;
+      }
+    }
+  }
+}
+
+// ---------- Main + новини (Grid Layout) ----------
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+
+  .section-title {
+    text-align: center;
+    text-decoration: underline;
+    margin-bottom: 24px;
+  }
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;          // mobile: 1 колонка
+  gap: $gap;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background: $card-color;
+  border-radius: $border-radius;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 0.5s ease both;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  // Поступова поява карток
+  @for $i from 2 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.1}s;
+    }
+  }
+
+  .news-image {
+    height: 150px;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+  }
+
+  .news-body {
+    padding: 12px;
+
+    time {
+      font-size: $font-size-small;
+      color: $muted-color;
+    }
+  }
+
+  .news-title {
+    margin: 6px 0 0;
+    font-size: $font-size-base;
+    line-height: 1.4;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

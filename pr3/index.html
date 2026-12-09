@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Trivia – Практична робота 3</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-title">World Trivia</div>
+    <nav aria-label="Головне меню">
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#trivia">Trivia</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#scores">Scores</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="section">
+      <h1>Ласкаво просимо до World Trivia</h1>
+      <p>World Trivia – це сайт цікавих запитань про світ. Перевірте свої знання, порівняйте результати з іншими гравцями та щодня відкривайте нові категорії.</p>
+    </section>
+
+    <section id="trivia" class="section">
+      <h2>Trivia</h2>
+
+      <div class="trivia-item">
+        <img src="assets/trivia-1.jpg" alt="Цуценя з м’ячиком" width="150" height="110">
+        <div>
+          <h3>Факт дня про тварин</h3>
+          <p>Текст-заглушка: короткий інформаційний блок із цікавим фактом.</p>
+        </div>
+      </div>
+
+      <div class="trivia-item">
+        <img src="assets/trivia-2.jpg" alt="Французький бульдог" width="150" height="150">
+        <div>
+          <h3>Породи собак</h3>
+          <p>Текст-заглушка: короткий інформаційний блок із цікавим фактом.</p>
+        </div>
+      </div>
+
+      <div class="trivia-item">
+        <img src="assets/trivia-3.jpg" alt="Два собаки у яскравих светрах" width="150" height="100">
+        <div>
+          <h3>Світові рекорди</h3>
+          <p>Текст-заглушка: короткий інформаційний блок із цікавим фактом.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <h2>Categories</h2>
+      <ul class="categories-list">
+        <li><a href="#">Географія</a></li>
+        <li><a href="#">Історія</a></li>
+        <li><a href="#">Наука</a></li>
+        <li><a href="#">Мистецтво</a></li>
+        <li><a href="#">Спорт</a></li>
+      </ul>
+    </section>
+
+    <section id="scores" class="section">
+      <h2>Scores</h2>
+      <table class="scores-table">
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Name</th>
+            <th scope="col">Score</th>
+            <th scope="col">Country</th>
+            <th scope="col">Category</th>
+            <th scope="col">Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Приклад даних для перевірки верстки; замініть реальними результатами -->
+          <tr><td>1</td><td>Дейла</td><td>980</td><td>Україна</td><td>Географія</td><td>2026-02-20</td></tr>
+          <tr><td>2</td><td>Marco</td><td>945</td><td>Італія</td><td>Історія</td><td>2026-02-21</td></tr>
+          <tr><td>3</td><td>Yuki</td><td>910</td><td>Японія</td><td>Наука</td><td>2026-02-22</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Маєте питання або пропозиції? Напишіть нам.</p>
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Ім’я</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button type="submit" class="submit-btn">Надіслати</button>
+      </form>
+    </section>
+
+    <section id="subscribe" class="section subscribe">
+      <h2>Subscribe</h2>
+      <button type="button" class="pulse-btn">Підписатися на «Puzzle of the Day»</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 World Trivia. Усі права захищено.</p>
+    <p class="sr-only">Для скринрідерів: сторінка містить розділи Home, Trivia, Categories, Scores, Subscribe і Contact.</p>
+  </footer>
+
+</body>
+</html>

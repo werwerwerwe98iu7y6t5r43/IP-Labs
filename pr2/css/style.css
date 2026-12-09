@@ -1,0 +1,253 @@
+/* Практична робота 2: верстка секції Hero за макетом Landing Page UI Kit (Figma) */
+
+/* ---------- Скидання стилів ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Змінні (значення з макета: вибірка кольорів з фонів зображень) ---------- */
+:root {
+  --color-bg: #fffeff;
+  --color-text: #1f1f1f;
+  --color-accent: #e5544b;     /* primary red – вказати точний HEX з Properties */
+  --color-yellow: #daac4c;
+  --color-mint: #f1faf7;
+  --color-teal: #98d4ca;
+  --font: "Poppins", sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Header: Auto Layout → flexbox ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 80px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.nav-list {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-list a:hover {
+  color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #c94039;
+}
+
+.btn-ghost {
+  color: var(--color-text);
+}
+
+.btn-ghost:hover {
+  color: var(--color-accent);
+}
+
+.btn-large {
+  padding: 16px 40px;
+  font-size: 18px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 40px 80px 80px;
+}
+
+.hero-text {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-title {
+  font-size: 80px;            /* Headline 80px – SemiBold */
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  font-size: 18px;            /* Body Text 18px – Regular */
+  font-weight: 400;
+  max-width: 480px;
+  color: #555;
+}
+
+.hero-media {
+  flex: 1 1 420px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-media img {
+  border-radius: 24px;
+}
+
+/* ---------- Features ---------- */
+.features {
+  background: var(--color-mint);
+  padding: 80px;
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.feature-card {
+  flex: 0 1 340px;
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+}
+
+.feature-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  padding: 20px 20px 8px;
+}
+
+.feature-card p {
+  padding: 0 20px 24px;
+  color: #555;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-teal);
+  padding: 40px 80px;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+
+.copyright {
+  margin-top: 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 1023px) {
+  .header,
+  .hero,
+  .features,
+  .footer {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-title {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .hero-title {
+    font-size: 40px;
+  }
+}
